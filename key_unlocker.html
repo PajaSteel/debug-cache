@@ -229,7 +229,6 @@ h1{
 </div>
 
 <script>
-const KEYLOCKER_CONFIG = {titleText:"KEY LOCKER",prompts:[],hashes:[],finalCode:"",okText:"",badText:"",resultText:""};
 
 function _k9(a){
   const z = ((0x51 << 1) ^ 0x2f) & 255;
@@ -315,7 +314,7 @@ async function runUnlock(){
   const bar = document.getElementById("bar");
 
   await wait(400);
-  log.innerHTML += "\nChecking block 2...\n";
+  log.innerHTML += "\nChecking block " + blocks[0].number + "...\n";
   bar.style.width = "20%";
   log.scrollTop = log.scrollHeight;
   await wait(550);
@@ -357,15 +356,16 @@ async function runUnlock(){
     log.innerHTML += "\n<span class='red'>ACCESS DENIED</span>\n";
     log.innerHTML += "INVALID RECOVERY VALUES\n";
     log.innerHTML += "LOCK STATUS: LOCKED";
+    step = 0; current = ""; entered = []; locked = false;
+    bar.style.width = "0%"; updatePrompt(); updateDisplay();
   }
   log.scrollTop = log.scrollHeight;
 }
 
-updatePrompt();
-updateDisplay();
-
 const __KP=[[215,205,175,143,99,92,34,70,237,203,167,140,110,84,74,126,7,188,217,182,150,115,66,118,376,121,192,190,158,48,29,116],[215,205,175,143,99,92,34,70,237,203,167,140,110,84,74,126,7,188,217,182,150,115,66,118,376,121,192,190,158,48,27,116],[215,205,175,143,99,92,34,70,237,203,167,140,110,84,74,126,7,188,217,182,150,115,66,118,376,121,192,190,158,48,26,116]];
 function __kp(i){return _k9(__KP[i]);}
+updatePrompt();
+updateDisplay();
 </script>
 </body>
 </html>
